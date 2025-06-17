@@ -29,10 +29,10 @@ def main():
 
     from dataset.generator import generate_sample
 #
- #   NUM_SAMPLES = 100  # Change as needed
+    NUM_SAMPLES = 1000  # Change as needed
 
-  #  for i in range(NUM_SAMPLES):
-   #     generate_sample(i)
+    for i in range(NUM_SAMPLES):
+        generate_sample(i)
 
     input("Press Enter to close...")
     # Close sim
