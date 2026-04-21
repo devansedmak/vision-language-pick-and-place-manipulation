@@ -13,6 +13,9 @@ scene.png
 dist/
 build/
 
+# Documentazione locale
+CLAUDE.md
+
 # Editor
 .vscode/
 *.swp

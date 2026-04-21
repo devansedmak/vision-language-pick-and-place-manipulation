@@ -5,7 +5,7 @@ from vision.camera import capture_topdown_image
 from vision.utils import save_image
 from simulation.robot import FrankaPickPlace
 import pybullet as p
-from model.vild import ViLDDetector
+from model.detector import Detector
 from PIL import Image, ImageDraw
 from vision.utils import pixel_to_world
 import config
@@ -30,8 +30,7 @@ def main():
     objects = []
 
     colors = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
-    shuffled_positions = random.sample(grid_positions, len(grid_positions))  # Shuffle all positions
-    shuffled_positions = [(0, 0), (0.1, 0), (0, 0.1), (-0.1, 0.1)]
+    shuffled_positions = random.sample(grid_positions, len(grid_positions))
     for i in range(min(3, len(shuffled_positions))):  # Don't exceed available positions
         pos = shuffled_positions[i]
         col = colors[i % len(colors)]
@@ -51,7 +50,7 @@ def main():
     img = capture_topdown_image()
     save_image(img, "scene.png")
 
-    detector = ViLDDetector()
+    detector = Detector()
 
     image_path = "scene.png"
     #queries = ["blue block", "red block"]
@@ -66,10 +65,7 @@ def main():
     print("Target:", tgt)
     queries = [obj, tgt]
     
-    print(f"Running GroundingDINO")
-    #detections = detector.infer(image_path, queries)
-
-    #queries = ["blue block", "red block"]
+    print("Running GroundingDINO")
     detections = []
 
     for query in queries:
@@ -103,9 +99,9 @@ def main():
     place_x, place_y = pixel_to_world(*detections[1]['center'])  #* for unpacking
     print(f"Place position: {truncate(place_x)}, {truncate(place_y)}")
 
-    # Add z height on table surface (e.g., 0.02m)
-    pick_pos = [pick_x, pick_y, 0]
-    place_pos = [place_x, place_y, 0]
+    Z_PICK = 0.02  # object top surface height above ground
+    pick_pos = [pick_x, pick_y, Z_PICK]
+    place_pos = [place_x, place_y, Z_PICK]
     place_pos = apply_relation_offset(place_pos, rel)
     input("Press Enter to continue...")
 
