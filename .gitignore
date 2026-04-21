@@ -13,8 +13,9 @@ scene.png
 dist/
 build/
 
-# Documentazione locale
+# Documentazione locale e config Claude Code
 CLAUDE.md
+.claude/
 
 # Editor
 .vscode/
