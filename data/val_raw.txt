@@ -1,0 +1,180 @@
+Make sure the red block is in front of the blue block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the red block is behind the blue block
+O O O B-OBJ I-OBJ O B-REL O B-TGT I-TGT
+
+Make sure the red block is on top of the blue block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the red block is to the left of the blue block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the red block is to the right of the blue block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the red block is in front of the green block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the red block is behind the green block
+O O O B-OBJ I-OBJ O B-REL O B-TGT I-TGT
+
+Make sure the red block is on top of the green block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the red block is to the left of the green block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the red block is to the right of the green block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the blue block is in front of the red block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the blue block is behind the red block
+O O O B-OBJ I-OBJ O B-REL O B-TGT I-TGT
+
+Make sure the blue block is on top of the red block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the blue block is to the left of the red block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the blue block is to the right of the red block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the blue block is in front of the green block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the blue block is behind the green block
+O O O B-OBJ I-OBJ O B-REL O B-TGT I-TGT
+
+Make sure the blue block is on top of the green block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the blue block is to the left of the green block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the blue block is to the right of the green block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the green block is in front of the red block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the green block is behind the red block
+O O O B-OBJ I-OBJ O B-REL O B-TGT I-TGT
+
+Make sure the green block is on top of the red block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the green block is to the left of the red block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the green block is to the right of the red block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the green block is in front of the blue block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the green block is behind the blue block
+O O O B-OBJ I-OBJ O B-REL O B-TGT I-TGT
+
+Make sure the green block is on top of the blue block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the green block is to the left of the blue block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Make sure the green block is to the right of the blue block
+O O O B-OBJ I-OBJ O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Move the red block to be in front of the blue block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL O B-TGT I-TGT
+
+Move the red block to be behind the blue block
+O O B-OBJ I-OBJ O O B-REL O B-TGT I-TGT
+
+Move the red block to be on top of the blue block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL O B-TGT I-TGT
+
+Move the red block to be to the left of the blue block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Move the red block to be to the right of the blue block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Move the red block to be in front of the green block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL O B-TGT I-TGT
+
+Move the red block to be behind the green block
+O O B-OBJ I-OBJ O O B-REL O B-TGT I-TGT
+
+Move the red block to be on top of the green block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL O B-TGT I-TGT
+
+Move the red block to be to the left of the green block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Move the red block to be to the right of the green block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Move the blue block to be in front of the red block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL O B-TGT I-TGT
+
+Move the blue block to be behind the red block
+O O B-OBJ I-OBJ O O B-REL O B-TGT I-TGT
+
+Move the blue block to be on top of the red block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL O B-TGT I-TGT
+
+Move the blue block to be to the left of the red block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Move the blue block to be to the right of the red block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Move the blue block to be in front of the green block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL O B-TGT I-TGT
+
+Move the blue block to be behind the green block
+O O B-OBJ I-OBJ O O B-REL O B-TGT I-TGT
+
+Move the blue block to be on top of the green block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL O B-TGT I-TGT
+
+Move the blue block to be to the left of the green block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Move the blue block to be to the right of the green block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Move the green block to be in front of the red block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL O B-TGT I-TGT
+
+Move the green block to be behind the red block
+O O B-OBJ I-OBJ O O B-REL O B-TGT I-TGT
+
+Move the green block to be on top of the red block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL O B-TGT I-TGT
+
+Move the green block to be to the left of the red block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Move the green block to be to the right of the red block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Move the green block to be in front of the blue block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL O B-TGT I-TGT
+
+Move the green block to be behind the blue block
+O O B-OBJ I-OBJ O O B-REL O B-TGT I-TGT
+
+Move the green block to be on top of the blue block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL O B-TGT I-TGT
+
+Move the green block to be to the left of the blue block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+
+Move the green block to be to the right of the blue block
+O O B-OBJ I-OBJ O O B-REL I-REL I-REL I-REL O B-TGT I-TGT
+

@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Dati locali pesanti
+data_scenes/
+bert-ner-output/
+
+# Artefatti generati
+scene.png
+*.egg-info/
+dist/
+build/
+
+# Editor
+.vscode/
+*.swp

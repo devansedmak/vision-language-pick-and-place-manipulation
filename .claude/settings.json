@@ -1,0 +1,10 @@
+{
+  "worktreesEnabled": false,
+  "permissions": {
+    "allow": [
+      "Bash(nvidia-smi *)",
+      "Bash(conda env list)",
+      "Bash(conda info)"
+    ]
+  }
+}
