@@ -1,114 +1,154 @@
-from simulation.simulator import connect_gui, load_plane, step_simulation
-from simulation.robot import load_franka
-from simulation.objects import spawn_cube, generate_grid_positions, spawn_bowl, spawn_ball
-from vision.camera import capture_topdown_image
-from vision.utils import save_image
-from simulation.robot import FrankaPickPlace
-import pybullet as p
-from model.detector import Detector
-from PIL import Image, ImageDraw
-from vision.utils import pixel_to_world
-import config
-from inference import extract_queries_from_instruction
-from bert.utils import apply_relation_offset
+import os
+import sys
+import contextlib
+import warnings
 import random
-import numpy as np
 import math
 
-def truncate(number, digits=2):
-    multiplier = 10 ** digits
-    return math.trunc(number * multiplier) / multiplier
+import numpy as np
+warnings.filterwarnings("ignore")
+
+
+@contextlib.contextmanager
+def suppress_output():
+    """Redirect C-level and Python-level stdout/stderr to /dev/null."""
+    sys.stdout.flush()
+    sys.stderr.flush()
+    devnull_fd   = os.open(os.devnull, os.O_WRONLY)
+    saved_out_fd = os.dup(1)
+    saved_err_fd = os.dup(2)
+    saved_py_out = sys.stdout
+    saved_py_err = sys.stderr
+    null_file = open(os.devnull, 'w')
+    try:
+        os.dup2(devnull_fd, 1)
+        os.dup2(devnull_fd, 2)
+        sys.stdout = null_file
+        sys.stderr = null_file
+        yield
+    finally:
+        null_file.flush()
+        os.dup2(saved_out_fd, 1)
+        os.dup2(saved_err_fd, 2)
+        os.close(saved_out_fd)
+        os.close(saved_err_fd)
+        os.close(devnull_fd)
+        null_file.close()
+        sys.stdout = saved_py_out
+        sys.stderr = saved_py_err
+
+
+# Suppress C-level output from pybullet at import time
+with suppress_output():
+    import pybullet as p
+    from simulation.simulator import connect_gui, load_plane, step_simulation
+    from simulation.robot import load_franka, FrankaPickPlace
+    from simulation.objects import spawn_cube, generate_grid_positions, spawn_ball
+    from vision.camera import capture_topdown_image
+    from vision.utils import save_image, pixel_to_world
+    from model.detector import Detector
+
+from PIL import Image, ImageDraw
+import config
+from bert.utils import apply_relation_offset
+
+
+def _trunc(n, d=2):
+    m = 10 ** d
+    return math.trunc(n * m) / m
+
 
 def main():
-    connect_gui()
-    load_plane()
-    
-    robot_id = load_franka(base_position=config.BASE_POSITION)
-    pick_place = FrankaPickPlace(robot_id)
+    # Print before any loading so the user sees it immediately
+    print("Setting up simulation...", flush=True)
 
-    grid_positions = generate_grid_positions()
-    objects = []
+    with suppress_output():
+        # Import BERT here so it loads silently after the print above
+        from inference import extract_queries_from_instruction
 
-    colors = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
-    shuffled_positions = random.sample(grid_positions, len(grid_positions))
-    for i in range(min(3, len(shuffled_positions))):  # Don't exceed available positions
-        pos = shuffled_positions[i]
-        col = colors[i % len(colors)]
-        obj_id = spawn_cube(position=pos, color=col)
-        objects.append(obj_id)
-    
-    # Add a bowl and a ball  
-    #bowl_id = spawn_bowl()  # Yellow bowl
-    ball_id = spawn_ball(position=shuffled_positions[3], color=(0.5, 0, 0.5))  # Purple ball
-    
-    #objects.append(bowl_id)
-    #objects.append(ball_id)
+        connect_gui()
+        load_plane()
+        robot_id   = load_franka(base_position=config.BASE_POSITION)
+        pick_place = FrankaPickPlace(robot_id)
 
-    step_simulation(2.0)  # Let objects settle
+        shuffled = random.sample(generate_grid_positions(), 9)
+        colors   = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
+        for i in range(3):
+            spawn_cube(position=shuffled[i], color=colors[i])
+        spawn_ball(position=shuffled[3], color=(0.5, 0, 0.5))
 
-    # Take image
-    img = capture_topdown_image()
-    save_image(img, "scene.png")
+        step_simulation(2.0)
+        img = capture_topdown_image()
+        save_image(img, "scene.png")
 
-    detector = Detector()
+        detector = Detector()
 
-    image_path = "scene.png"
-    #queries = ["blue block", "red block"]
-    
-    #instruction = "Take the red block and place it on top of the blue block"
-    #instruction = "Place the purple ball on top of the green cube"
+    try:
+        instruction = input("Enter your instruction: ")
+        obj, rel, tgt = extract_queries_from_instruction(instruction)
+        print("Object:", obj)
+        print("Relation:", rel)
+        print("Target:", tgt)
 
-    instruction = input("Enter your instruction: ")
-    obj, rel, tgt = extract_queries_from_instruction(instruction)
-    print("Object:", obj)
-    print("Relation:", rel)
-    print("Target:", tgt)
-    queries = [obj, tgt]
-    
-    print("Running GroundingDINO")
-    detections = []
+        if not obj or not tgt:
+            print("[ERROR] Could not extract object or target from the instruction.")
+            return
 
-    for query in queries:
-        result = detector.infer(image_path, [query])  # Send single query
-        if len(result) == 0:
-            print(f"[WARNING] No detection found for query: {query}")
-            detections.append(None)
+        print("Running GroundingDINO")
+        detections = []
+        for query in [obj, tgt]:
+            result = detector.infer("scene.png", [query])
+            if not result:
+                print(f"[WARNING] No detection found for: {query}")
+                detections.append(None)
+            else:
+                print(f"[INFO] Detection for '{query}' -> {result[0]}")
+                detections.append(result[0])
+
+        if detections[0] is None or detections[1] is None:
+            print("[ERROR] Detection failed for one or more objects. Aborting.")
+            return
+
+        image = Image.open("scene.png").convert("RGB")
+        draw  = ImageDraw.Draw(image)
+        for det in detections:
+            cx, cy = det['center']
+            r = 2
+            draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill='white')
+            draw.text((cx + 5, cy - 10), det['phrase'], fill='black')
+            print(f"Detection: {det['phrase']} at center ({_trunc(cx)}, {_trunc(cy)})")
+        image.show()
+
+        pick_x,  pick_y  = pixel_to_world(*detections[0]['center'])
+        place_x, place_y = pixel_to_world(*detections[1]['center'])
+        print(f"Pick position: {_trunc(pick_x)}, {_trunc(pick_y)}")
+        print(f"Place position: {_trunc(place_x)}, {_trunc(place_y)}")
+
+        Z_PICK    = config.TABLE_HEIGHT
+        pick_pos  = [pick_x, pick_y, Z_PICK]
+        place_pos = np.array([place_x, place_y, Z_PICK])
+
+        if not rel:
+            print("[WARNING] No relation extracted, placing at detected target position.")
         else:
-            print(f"[INFO] Detection for '{query}' -> {result[0]}")
-            detections.append(result[0])  # Only take the first detection
+            try:
+                place_pos = apply_relation_offset(place_pos, rel)
+            except ValueError:
+                print(f"[WARNING] Unknown relation '{rel}', placing at detected target position.")
 
-    image = Image.open(image_path).convert("RGB")
-    draw = ImageDraw.Draw(image)
+        input("Press Enter to continue...")
+        pick_place.pick_and_place(pick_pos, place_pos)
+        input("Press Enter to close...")
 
-    # Ensure detections match the original query order
-    for det, query in zip(detections, queries):
-        phrase = det['phrase']
-        cx, cy = det['center']
+    finally:
+        with suppress_output():
+            p.disconnect()
 
-        radius = 2
-        draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), fill='white')
-        draw.text((cx + 5, cy - 10), phrase, fill='black')
-        print(f"Detection: {phrase} at center ({truncate(cx)}, {truncate(cy)})")
-        
-        pick_x, pick_y = pixel_to_world(cx, cy)
-        #print(f"Query: {query} -> Pick position: {pick_x}, {pick_y}")
+    os._exit(0)
 
-    image.show()
-    pick_x, pick_y = pixel_to_world(*detections[0]['center'])  #* for unpacking
-    print(f"Pick position: {truncate(pick_x)}, {truncate(pick_y)}")
-    place_x, place_y = pixel_to_world(*detections[1]['center'])  #* for unpacking
-    print(f"Place position: {truncate(place_x)}, {truncate(place_y)}")
-
-    Z_PICK = 0.02  # object top surface height above ground
-    pick_pos = [pick_x, pick_y, Z_PICK]
-    place_pos = [place_x, place_y, Z_PICK]
-    place_pos = apply_relation_offset(place_pos, rel)
-    input("Press Enter to continue...")
-
-    pick_place.pick_and_place(pick_pos, place_pos)
-    # Close sim
-    input("Press Enter to close...")
-    p.disconnect()
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        os._exit(0)
