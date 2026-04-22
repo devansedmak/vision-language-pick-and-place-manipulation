@@ -4,6 +4,8 @@ A robotics pipeline that takes a natural language instruction, identifies the ob
 
 **Pipeline:** BERT NER → GroundingDINO → PyBullet Franka Panda
 
+For a full overview of the project, see [Deep Learning Project.pptx](Deep%20Learning%20Project.pptx).
+
 ---
 
 ## How it works
@@ -91,6 +93,7 @@ The Franka Panda arm (`panda.urdf`) is controlled via PyBullet's `calculateInver
 ## Repository structure
 
 ```
+├── Deep Learning Project.pptx   # Project presentation (full detail)
 ├── main.py                  # Pipeline orchestrator
 ├── inference.py             # BERT NER inference entry point
 ├── config.py                # Global parameters (grid, camera, robot)
